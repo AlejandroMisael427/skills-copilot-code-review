@@ -12,6 +12,9 @@
     />
   </head>
   <body>
+    <div class="announcement-banner">
+      📢 Activity registration is open until the end of the month. Don't lose your spot!
+    </div>
     <header>
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
@@ -29,6 +32,13 @@
       </div>
     </header>
 
+    <!-- Announcement Banner -->
+    <div id="announcement-banner" class="announcement-banner" role="region" aria-label="Announcement">
+      <div class="announcement-content">
+        <span id="announcement-text">Announcement: Registration opens next Monday at 8:00 AM — check schedules.</span>
+        <button id="announcement-close" class="close-announcement" aria-label="Close announcement">✕</button>
+      </div>
+    </div>
     <main>
       <section id="activities-container">
         <div class="main-content-layout">
@@ -136,4 +146,5 @@
 
     <script src="app.js"></script>
   </body>
+
 </html>

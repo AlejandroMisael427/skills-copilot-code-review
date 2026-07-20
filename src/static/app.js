@@ -20,6 +20,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const userInfo = document.getElementById("user-info");
   const displayName = document.getElementById("display-name");
   const logoutButton = document.getElementById("logout-button");
+  const announcementBanner = document.getElementById("announcement-banner");
+  const announcementClose = document.getElementById("announcement-close");
   const loginModal = document.getElementById("login-modal");
   const loginForm = document.getElementById("login-form");
   const closeLoginModal = document.querySelector(".close-login-modal");
@@ -865,4 +867,31 @@ document.addEventListener("DOMContentLoaded", () => {
   checkAuthentication();
   initializeFilters();
   fetchActivities();
+
+  // Announcement banner behavior: allow dismiss and persist in localStorage
+  function hideAnnouncement(persist = true) {
+    if (!announcementBanner) return;
+    announcementBanner.style.display = "none";
+    if (persist) localStorage.setItem("announcementDismissed", "1");
+  }
+
+  function showAnnouncement() {
+    if (!announcementBanner) return;
+    const dismissed = localStorage.getItem("announcementDismissed");
+    if (dismissed) {
+      announcementBanner.style.display = "none";
+    } else {
+      announcementBanner.style.display = "flex";
+    }
+  }
+
+  if (announcementClose) {
+    announcementClose.addEventListener("click", () => hideAnnouncement(true));
+  }
+
+  // Allow announcement to be temporarily hidden without persisting (for future control)
+  window.announcement = { show: showAnnouncement, hide: hideAnnouncement };
+
+  // Initialize banner visibility
+  showAnnouncement();
 });
